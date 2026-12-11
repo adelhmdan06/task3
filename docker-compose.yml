@@ -1,0 +1,40 @@
+services:
+  router:
+    build: ./router
+    container_name: router
+    ports:
+      - "5000:5000"
+    depends_on:
+      - python-executor
+      - java-executor
+      - dart-executor
+    networks:
+      - executor-net
+
+  python-executor:
+    build: ./python-executor
+    container_name: python-executor
+    expose:
+      - "5000"
+    networks:
+      - executor-net
+
+  java-executor:
+    build: ./java-executor
+    container_name: java-executor
+    expose:
+      - "5000"
+    networks:
+      - executor-net
+
+  dart-executor:
+    build: ./dart-executor
+    container_name: dart-executor
+    expose:
+      - "5000"
+    networks:
+      - executor-net
+
+networks:
+  executor-net:
+    driver: bridge
